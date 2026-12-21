@@ -7,11 +7,12 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
+node_modules/
 .DS_Store
-dist
-dist-ssr
-coverage
+/dist/
+/dist-ssr/
+/build/
+/coverage/
 *.local
 
 # Editor directories and files
@@ -27,6 +28,18 @@ coverage
 *.tsbuildinfo
 
 .eslintcache
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local databases and test uploads
+*.sqlite
+*.sqlite3
+/uploads/
+/test-uploads/
 
 # Cypress
 /cypress/videos/
