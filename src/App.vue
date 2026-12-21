@@ -1,5 +1,6 @@
 <script setup>
 import { portfolio } from './data/portfolio.js'
+import profilePhoto from '../foto.png'
 import ExperienceItem from './components/ExperienceItem.vue'
 import FeatureCard from './components/FeatureCard.vue'
 import ProfileCard from './components/ProfileCard.vue'
@@ -46,10 +47,16 @@ const navigationLinks = [
       <section id="sobre" class="section section-muted">
         <div class="container about-grid">
           <SectionHeading eyebrow="Quem sou" title="Quem sou eu?" />
-          <div class="about-copy">
-            <p>{{ portfolio.profile }}</p>
-            <p>Acredito em desenvolver soluções que resolvam problemas reais e sejam claras para quem as utiliza. Valorizo a colaboração com equipas, a comunicação e a qualidade em cada etapa do desenvolvimento.</p>
-            <a class="text-link" href="#experiencia">Ver a minha experiência <span aria-hidden="true">→</span></a>
+          <div class="about-profile">
+            <div class="about-copy">
+              <p>{{ portfolio.profile }}</p>
+              <p>Acredito em desenvolver soluções que resolvam problemas reais e sejam claras para quem as utiliza. Valorizo a colaboração com equipas, a comunicação e a qualidade em cada etapa do desenvolvimento.</p>
+              <a class="text-link" href="#experiencia">Ver a minha experiência <span aria-hidden="true">→</span></a>
+            </div>
+            <figure class="about-photo-card">
+              <img :src="profilePhoto" alt="Retrato de Gauss de Sousa Capemba" />
+              <figcaption>Gauss de Sousa Capemba</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -250,6 +257,10 @@ h1, h2, h3, p { margin-top: 0; }
 .profile-facts strong { font-size: 14px; font-weight: 600; }
 .section-muted { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; }
+.about-profile { display: flex; align-items: flex-start; gap: 24px; }
+.about-photo-card { width: 174px; flex: 0 0 auto; margin: 0; padding: 8px; border: 1px solid var(--line); background: white; text-align: center; }
+.about-photo-card img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: center 35%; }
+.about-photo-card figcaption { padding-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .section-heading h2, .contact-content h2 { margin: 12px 0 0; font-family: Alata, sans-serif; font-size: clamp(32px, 4vw, 42px); font-weight: 400; letter-spacing: -.02em; }
 .about-copy p { margin-bottom: 17px; color: var(--muted); font-size: 17px; line-height: 1.75; }
 .text-link { display: inline-flex; gap: 10px; margin-top: 5px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 5px; }
@@ -338,6 +349,8 @@ h1, h2, h3, p { margin-top: 0; }
   .hero h1 { font-size: clamp(24px, 7.5vw, 40px); }
   .hero-description { font-size: 16px; }
   .about-grid, .details-grid { grid-template-columns: 1fr; gap: 24px; }
+  .about-profile { flex-direction: column; }
+  .about-photo-card { width: 174px; align-self: center; }
   .section-heading-wide { align-items: start; flex-direction: column; gap: 12px; }
   .skills-grid { grid-template-columns: 1fr; }
   .skill-card { min-height: unset; }
