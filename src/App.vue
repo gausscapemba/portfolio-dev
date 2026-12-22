@@ -11,72 +11,66 @@ import SiteHeader from './components/SiteHeader.vue'
 import UiIcon from './components/UiIcon.vue'
 
 const navigationLinks = [
-  { label: 'Início', href: '#inicio' },
   { label: 'Quem sou', href: '#sobre' },
-  { label: 'O que faço', href: '#competencias' },
-  { label: 'O que já fiz', href: '#experiencia' },
+  { label: 'Competências', href: '#competencias' },
+  { label: 'Experiência', href: '#experiencia' },
+  { label: 'Projectos & Cases', href: '#projectos' },
   { label: 'Como trabalho', href: '#como-trabalho' },
-  { label: 'O que ofereço', href: '#oferta' },
-  { label: 'Contacto', href: '#contacto' },
 ]
 </script>
 
 <template>
   <div>
-    <SiteHeader :name="portfolio.name" :links="navigationLinks" />
+    <SiteHeader :name="portfolio.name" :role="portfolio.role" :links="navigationLinks" />
 
     <main>
       <section id="inicio" class="hero section">
-        <div class="container wiki-article-tabs" aria-label="Secções do artigo">
-          <span>Artigo</span>
-          <a href="#contacto">Contacto</a>
-          <a href="#inicio">Ler</a>
-        </div>
         <div class="container hero-grid">
           <div class="hero-copy">
+            <div class="hero-status">
+              <span class="location-chip">{{ portfolio.location }}</span>
+              <span class="availability">Disponível para projectos e equipas</span>
+            </div>
             <h1>{{ portfolio.name }}</h1>
-            <p class="wiki-lead"><strong>{{ portfolio.name }}</strong> é um {{ portfolio.role }} de {{ portfolio.location }}.</p>
             <p class="hero-description">{{ portfolio.introduction }}</p>
-            <nav class="wiki-toc" aria-label="Índice">
-              <strong>Índice</strong>
-              <ol>
-                <li><a href="#sobre">1 Quem sou</a></li>
-                <li><a href="#competencias">2 Competências</a></li>
-                <li><a href="#experiencia">3 Experiência</a></li>
-                <li><a href="#projectos">4 Projectos</a></li>
-                <li><a href="#como-trabalho">5 Como trabalho</a></li>
-                <li><a href="#oferta">6 Como posso contribuir</a></li>
-              </ol>
-            </nav>
             <div class="hero-actions">
-              <a class="button button-primary" href="#experiencia">Ver projectos <UiIcon name="arrow-up-right" /></a>
+              <a class="button button-primary" href="#projectos">Ver projectos <UiIcon name="arrow-up-right" /></a>
               <a class="button button-secondary" href="#contacto">Falar comigo <UiIcon name="message" /></a>
               <a class="button button-secondary button-cv" href="/cv-gauss-capemba.pdf" target="_blank" rel="noopener"><UiIcon name="download" /> CV</a>
             </div>
+            <nav class="hero-quick-links" aria-label="Navegação rápida">
+              <a href="#sobre">Quem sou</a>
+              <a href="#competencias">Competências</a>
+              <a href="#experiencia">Experiência</a>
+              <a href="#projectos">Projectos & Cases</a>
+              <a href="#como-trabalho">Como trabalho</a>
+              <a href="#oferta">Colaboração</a>
+            </nav>
           </div>
 
-          <ProfileCard :location="portfolio.location" :education="portfolio.education.degree" :photo="profilePhoto" />
+          <ProfileCard
+            :education="portfolio.education.degree"
+            :institution="portfolio.education.institution"
+            :languages="portfolio.languages"
+            :photo="profilePhoto"
+          />
         </div>
       </section>
 
       <section id="sobre" class="section section-muted">
         <div class="container about-grid">
-          <SectionHeading eyebrow="Quem sou" title="Quem sou eu?" />
+          <SectionHeading eyebrow="" title="Quem sou" />
           <div class="about-profile">
             <div class="about-copy">
               <p>{{ portfolio.profile }}</p>
               <p>Acredito em desenvolver soluções que resolvam problemas reais e sejam claras para quem as utiliza. Valorizo a colaboração com equipas, a comunicação e a qualidade em cada etapa do desenvolvimento.</p>
               <a class="text-link" href="#experiencia">Ver a minha experiência <span aria-hidden="true">→</span></a>
             </div>
-            <figure class="about-photo-card">
-              <img :src="profilePhoto" alt="Retrato de Gauss de Sousa Capemba" />
-              <figcaption>Gauss de Sousa Capemba</figcaption>
-            </figure>
           </div>
         </div>
       </section>
 
-      <section id="competencias" class="section">
+      <section id="competencias" class="section skills-section">
         <div class="container">
           <SectionHeading
             eyebrow="Competências"
@@ -90,7 +84,7 @@ const navigationLinks = [
         </div>
       </section>
 
-      <section id="experiencia" class="section section-muted">
+      <section id="experiencia" class="section section-muted experience-section">
         <div class="container">
           <SectionHeading
             eyebrow="Experiência"
@@ -111,11 +105,13 @@ const navigationLinks = [
             description="Soluções que desenvolvi para responder a necessidades concretas."
             split
           />
-          <ProjectCard
-            v-for="project in portfolio.projects"
-            :key="project.name"
-            :project="project"
-          />
+          <div class="projects-grid">
+            <ProjectCard
+              v-for="project in portfolio.projects"
+              :key="project.name"
+              :project="project"
+            />
+          </div>
         </div>
       </section>
 
@@ -174,14 +170,16 @@ const navigationLinks = [
       </section>
 
       <section id="contacto" class="contact-section section">
-        <div class="container contact-content">
-          <p class="eyebrow">Próximo passo</p>
-          <h2>Vamos conversar?</h2>
-          <p>Está a recrutar, a formar uma equipa ou procura um parceiro para um projecto? Entre em contacto.</p>
-          <a class="button button-primary" :href="`mailto:${portfolio.email}`"><UiIcon name="mail" /> {{ portfolio.email }} <UiIcon name="arrow-up-right" /></a>
+        <div class="container contact-panel">
+          <div class="contact-content">
+            <p class="eyebrow">Próximo passo</p>
+            <h2>Vamos conversar?</h2>
+            <p>Está a recrutar, a formar uma equipa ou procura um parceiro para um projecto? Entre em contacto.</p>
+          </div>
           <div class="contact-links">
+            <a class="contact-email" :href="`mailto:${portfolio.email}`"><UiIcon name="mail" /> {{ portfolio.email }} <UiIcon name="arrow-up-right" /></a>
             <a :href="`tel:${portfolio.phone.replaceAll(' ', '')}`"><UiIcon name="phone" /> {{ portfolio.phone }}</a>
-            <a :href="portfolio.linkedinUrl" target="_blank" rel="noopener noreferrer"><UiIcon name="linkedin" /> LinkedIn</a>
+            <a :href="portfolio.linkedinUrl" target="_blank" rel="noopener noreferrer"><UiIcon name="linkedin" /> LinkedIn · Gauss Capemba</a>
           </div>
         </div>
       </section>
@@ -200,26 +198,25 @@ const navigationLinks = [
 </template>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Overpass:wght@400;500;600;700&family=Reddit+Mono:wght@400;500&display=swap');
 
 :root {
-  font-family: 'Instrument Sans', sans-serif;
-  color: #0b1320;
-  background: #f2efe8;
+  font-family: 'Overpass', sans-serif;
+  color: #1f1a18;
+  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  font-smooth: always;
-  --ink: #0b1320;
-  --navy: #1f2a44;
-  --muted: #555963;
-  --gold: #b46a55;
-  --sand: #c7b8a6;
-  --line: #e2dbd1;
-  --soft: #f2efe8;
-  --blue: #1f2a44;
-  --teal: #c7b8a6;
-  --orange: #854d3d;
-  --violet: #1f2a44;
+  --ink: #1f1a18;
+  --navy: #b40004;
+  --muted: #5c403b;
+  --gold: #b40004;
+  --sand: #e6bdb7;
+  --line: #e6bdb7;
+  --soft: #fdf1ed;
+  --blue: #b40004;
+  --teal: #d9261c;
+  --orange: #a73a00;
+  --violet: #b40004;
   --page-width: 1120px;
 }
 
@@ -347,130 +344,198 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-content > a { display: inline-flex; align-items: center; gap: 5px; color: var(--teal); font-size: 13px; text-decoration: none; }
 .footer-content > a svg { width: 15px; height: 15px; }
 
-/* Wikipedia-inspired article presentation */
-:root {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #202122;
-  background: #f8f9fa;
-  --ink: #202122;
-  --navy: #202122;
-  --muted: #54595d;
-  --gold: #36c;
-  --sand: #a2a9b1;
-  --line: #a2a9b1;
-  --soft: #f8f9fa;
-  --blue: #36c;
-  --teal: #54595d;
-  --orange: #72777d;
-  --violet: #36c;
-  --page-width: 1080px;
+main { background: #fff; }
+.container { width: min(var(--page-width), calc(100% - 48px)); }
+.site-header { position: sticky; z-index: 20; top: 0; color: var(--ink); background: #fff; border-bottom: 1px solid var(--line); }
+.header-content { min-height: 72px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-family: 'Overpass', sans-serif; font-size: 15px; text-decoration: none; white-space: nowrap; }
+.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; color: #fff; background: #b40004; font-family: 'Fraunces', serif; font-size: 17px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 15px; font-weight: 600; }
+.brand-text small { margin-top: 3px; color: var(--muted); font-family: 'Reddit Mono', monospace; font-size: 10px; letter-spacing: .02em; }
+.navigation { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 25px); }
+.navigation a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; transition: color .15s ease; }
+.navigation a:hover, .navigation a:focus-visible { color: #b40004; }
+.header-contact { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 17px; border-radius: 9px; color: #fff; background: #b40004; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .15s ease; }
+.header-contact:hover { background: #d9261c; }
+.menu-toggle { display: none; }
+
+.section { padding: 64px 0; }
+.hero { padding: 48px 0 64px; background: #fff; border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr); gap: 48px; align-items: start; }
+.hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.location-chip { padding: 6px 12px; border-radius: 999px; color: var(--muted); background: #fbd8d2; font-size: 12px; font-weight: 600; }
+.availability { color: #a73a00; font-family: 'Reddit Mono', monospace; font-size: 11px; }
+.hero h1 { max-width: 650px; margin: 24px 0 0; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: clamp(42px, 5vw, 58px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; white-space: normal; }
+.hero-description { max-width: 640px; margin: 22px 0 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; font-size: 14px; font-weight: 700; text-decoration: none; transition: color .15s ease, background .15s ease, border-color .15s ease; }
+.button svg { width: 17px; height: 17px; }
+.button-primary { color: #fff; background: #b40004; }
+.button-primary:hover { background: #d9261c; }
+.button-secondary { color: var(--ink); background: #fff; border-color: var(--line); }
+.button-secondary:hover { background: var(--soft); }
+.button-cv { color: #b40004; border-color: transparent; }
+.button-cv:hover { border-color: var(--line); }
+.hero-quick-links { display: flex; flex-wrap: wrap; gap: 10px 24px; width: 100%; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.hero-quick-links a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.hero-quick-links a:hover { color: #b40004; }
+
+.profile-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: none; }
+.profile-photo { display: block; width: 100%; height: 320px; border-radius: 12px; background: var(--soft); object-fit: cover; object-position: center 24%; }
+.profile-facts { display: grid; gap: 0; margin-top: 12px; padding: 0 4px 2px; border: 0; }
+.profile-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.profile-facts div:last-child { border-bottom: 0; }
+.profile-facts span { color: var(--muted); font-size: 11px; }
+.profile-facts strong { color: var(--ink); font-size: 13px; font-weight: 600; text-align: right; }
+
+.section-muted { background: #fff; border-top: 0; border-bottom: 1px solid var(--line); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+.about-profile { display: block; }
+.about-copy p { margin-bottom: 17px; color: var(--ink); font-size: 17px; line-height: 1.65; }
+.about-copy p + p { color: var(--muted); font-size: 15px; }
+.text-link { display: inline-flex; gap: 8px; margin-top: 2px; color: #b40004; font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.section-heading h2, .contact-content h2 { margin: 0; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: clamp(28px, 3.5vw, 36px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.eyebrow { margin-bottom: 8px; color: #b40004; font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+.eyebrow:empty { display: none; }
+.eyebrow-line { display: none; }
+.section-heading-wide { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+.section-heading-wide > p { max-width: 420px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.skills-section .container, .experience-section .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 24px 32px; }
+.skills-section .section-heading-wide, .experience-section .section-heading-wide { display: block; margin: 0; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.skill-card { min-height: 236px; padding: 22px; border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 16px; background: var(--soft); transition: transform .18s ease, box-shadow .18s ease; }
+.skill-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(31 26 24 / 7%); }
+.tone-0, .tone-1, .tone-2, .tone-3 { --tone-color: #b40004; --tone-bg: #fbd8d2; }
+.icon-box { display: inline-grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: #b40004; background: #fbd8d2; }
+.icon-box svg { width: 18px; height: 18px; }
+.skill-card h3 { margin: 14px 0 10px; color: var(--ink); font-size: 16px; font-weight: 700; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.skill-tags span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff; font-family: 'Reddit Mono', monospace; font-size: 10px; line-height: 1.4; }
+.tech-icon { display: inline-block; flex: 0 0 auto; object-fit: contain; }
+.inline-tech { display: inline-flex; align-items: center; gap: 3px; margin: 0 2px; white-space: nowrap; }
+.skills-note { grid-column: 2; margin: -12px 0 0; color: var(--muted); font-size: 11px; }
+
+.experience-list { display: grid; gap: 16px; border-top: 0; }
+.experience-item { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); gap: 20px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.experience-date { padding-top: 3px; color: #a73a00; font-family: 'Reddit Mono', monospace; font-size: 11px; }
+.experience-company { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--ink); font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.experience-icon { display: none; }
+.experience-content h3 { margin: 0 0 5px; color: #b40004; font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; }
+.previous-role { margin: 0; color: var(--muted); font-size: 12px; }
+.experience-content ul { display: grid; gap: 8px; margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project-card { min-height: 210px; display: grid; grid-template-columns: minmax(0, 1fr) 28px; align-items: start; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.project-card:last-child { border-bottom: 1px solid var(--line); }
+.project-details .card-kicker { display: none; }
+.project-details h3 { margin: 0 0 9px; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 23px; font-weight: 600; line-height: 1.2; }
+.project-details > p:not(.card-kicker) { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.project-link { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 8px; color: #b40004; background: transparent; text-decoration: none; }
+.project-link svg { width: 18px; height: 18px; }
+.project-link:hover { color: #d9261c; background: var(--soft); }
+
+.process-grid, .offerings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 0; }
+.feature-card { display: flex; min-height: 150px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
+.feature-card .icon-box { width: 32px; height: 32px; margin-bottom: 3px; border-radius: 9px; }
+.feature-card h3 { margin: 0; color: var(--ink); font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; }
+.feature-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.detail-card { min-height: 150px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
+.detail-card h2 { margin: 14px 0 6px; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 600; }
+.detail-card > p:last-child { margin: 0; color: var(--muted); font-size: 14px; }
+.detail-card > p span { color: #b40004; }
+.language-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 0; font-size: 14px; }
+.language-row span { color: var(--muted); }
+
+.contact-section { padding: 64px 0; color: #fff; background: #fff; border-top: 1px solid var(--line); text-align: left; }
+.contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr); align-items: center; gap: 40px; padding: 42px 48px; border-radius: 16px; color: #fff; background: #b40004; }
+.contact-content { display: flex; flex-direction: column; align-items: flex-start; }
+.contact-content .eyebrow { color: #ffd8d2; }
+.contact-content h2 { margin: 0; color: #fff; font-size: clamp(32px, 4vw, 42px); }
+.contact-content > p:not(.eyebrow) { max-width: 560px; margin: 14px 0 0; color: #fff; font-size: 16px; line-height: 1.6; }
+.contact-links { display: grid; gap: 8px; margin: 0; }
+.contact-links a { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 9px; color: #fff; background: #d9261c; font-size: 13px; font-weight: 700; text-decoration: none; }
+.contact-links a:hover { background: #a00004; }
+.contact-links .contact-email { color: var(--ink); background: #fff; }
+.contact-links .contact-email:hover { background: var(--soft); }
+.contact-links a svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.contact-links a svg:last-child { margin-left: auto; }
+.site-footer { color: var(--ink); background: var(--soft); border-top: 1px solid var(--line); }
+.footer-content { display: flex; min-height: 88px; align-items: center; justify-content: space-between; gap: 20px; }
+.footer-content strong { font-family: 'Overpass', sans-serif; font-size: 14px; font-weight: 700; }
+.footer-content p { margin: 4px 0 0; color: var(--muted); font-family: 'Reddit Mono', monospace; font-size: 10px; }
+.footer-content > a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
+.footer-content > a svg { width: 15px; height: 15px; }
+
+@media (max-width: 1000px) {
+  .header-content { grid-template-columns: 1fr auto; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .menu-toggle { display: flex; width: 40px; height: 40px; grid-column: 2; grid-row: 1; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 9px; color: #fff; background: #b40004; cursor: pointer; }
+  .menu-toggle span { width: 17px; height: 2px; background: currentColor; }
+  .navigation { display: none; grid-column: 1 / -1; grid-row: 2; align-items: stretch; flex-direction: column; gap: 0; padding: 4px 0 8px; }
+  .navigation.is-open { display: flex; }
+  .navigation a { padding: 10px 0; border-top: 1px solid var(--line); }
+  .header-contact { display: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: 28px; }
 }
 
-body { background: #fff; }
-.site-header { height: auto; color: var(--ink); background: #fff; border-bottom: 1px solid #a2a9b1; }
-.wiki-header { width: min(1180px, calc(100% - 48px)); min-height: 72px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
-.brand { gap: 10px; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 17px; white-space: normal; }
-.wiki-globe { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 2px solid #202122; border-radius: 50%; font-family: Georgia, serif; font-size: 25px; }
-.brand-text { display: flex; flex-direction: column; line-height: 1; }
-.brand-text strong { font-size: 21px; font-weight: 400; }
-.brand-text small { margin-top: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 8px; letter-spacing: .12em; }
-.navigation { gap: 18px; }
-.navigation a { color: #36c; font-size: 13px; font-weight: 400; }
-.navigation a:hover, .navigation a:focus-visible { color: #2a4b8d; text-decoration: underline; }
-
-main { background: #fff; }
-.section { padding: 34px 0 48px; }
-.hero { background: #fff; border: 0; }
-.wiki-article-tabs { display: flex; gap: 0; margin-bottom: 8px; border-bottom: 1px solid #a2a9b1; }
-.wiki-article-tabs span, .wiki-article-tabs a { padding: 8px 12px; border: 0; color: #36c; background: transparent; font-size: 13px; text-decoration: none; }
-.wiki-article-tabs span { border-bottom: 2px solid #36c; color: #202122; }
-.wiki-article-tabs a:hover { text-decoration: underline; }
-.hero-grid { grid-template-columns: minmax(0, 1fr) 286px; gap: 28px; align-items: start; }
-.hero-copy h1 { width: 100%; margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid #a2a9b1; font-family: 'Linux Libertine', Georgia, 'Times New Roman', serif; font-size: 43px; font-weight: 400; letter-spacing: 0; line-height: 1.1; white-space: normal; }
-.wiki-lead { margin: 14px 0 8px; color: #202122; font-size: 14px; }
-.hero-description { max-width: none; margin: 0; color: #202122; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.6; }
-.wiki-toc { width: fit-content; min-width: 280px; margin: 18px 0 22px; padding: 8px 14px 10px; border: 1px solid #a2a9b1; background: #f8f9fa; font-size: 13px; }
-.wiki-toc > strong { display: block; margin-bottom: 4px; text-align: center; }
-.wiki-toc ol { margin: 0; padding-left: 18px; }
-.wiki-toc li { margin: 3px 0; }
-.wiki-toc a { color: #36c; text-decoration: none; }
-.wiki-toc a:hover { text-decoration: underline; }
-.hero-actions { margin-top: 20px; }
-.button { min-height: 34px; border-radius: 2px; font-size: 13px; }
-.button-primary { color: #36c; background: #f8f9fa; border: 1px solid #a2a9b1; }
-.button-primary:hover { color: #2a4b8d; background: #eaecf0; }
-.button-secondary { border-radius: 2px; }
-
-.profile-card { padding: 0; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; box-shadow: none; font-size: 12px; }
-.infobox-title { margin: 0; padding: 7px; background: #cedff2; font-weight: 700; text-align: center; }
-.infobox-photo { display: block; width: 180px; height: 210px; margin: 8px auto 3px; object-fit: cover; object-position: center 25%; }
-.infobox-caption { margin: 0 0 8px; text-align: center; }
-.profile-card table { width: 100%; border-collapse: collapse; }
-.profile-card th, .profile-card td { padding: 5px 7px; border-top: 1px solid #c8ccd1; vertical-align: top; }
-.profile-card th { width: 86px; text-align: left; background: #eaecf0; }
-.profile-card td svg { width: 12px; height: 12px; margin-right: 3px; vertical-align: -2px; }
-
-.section-muted { background: #fff; border: 0; }
-.section-heading h2, .contact-content h2 { font-family: 'Linux Libertine', Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: 0; }
-.section-heading h2 { margin: 18px 0 8px; padding-bottom: 3px; border-bottom: 1px solid #a2a9b1; font-size: 30px; }
-.eyebrow { color: #202122; font-family: Georgia, serif; letter-spacing: 0; text-transform: none; }
-.eyebrow-line { display: none; }
-.about-grid { grid-template-columns: 220px 1fr; }
-.about-profile { gap: 30px; }
-.about-copy p { color: #202122; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.6; }
-.about-photo-card { border-radius: 0; }
-.skills-grid { gap: 12px; }
-.skill-card { border: 1px solid #c8ccd1; border-top: 1px solid #c8ccd1; border-radius: 0; background: #fff; }
-.skill-card:hover { transform: none; box-shadow: none; }
-.experience-list { border-top: 1px solid #a2a9b1; }
-.experience-item { border-bottom: 1px solid #c8ccd1; }
-.process-grid, .offerings-grid { border-top: 1px solid #a2a9b1; }
-.feature-card { border-bottom: 1px solid #c8ccd1; }
-.detail-card { border-radius: 0; }
-.contact-section { color: #202122; background: #fff; text-align: left; border-top: 1px solid #a2a9b1; }
-.contact-content { align-items: flex-start; }
-.contact-content .eyebrow { color: #202122; }
-.contact-content h2 { border-bottom: 1px solid #a2a9b1; }
-.contact-content > p:not(.eyebrow) { color: #202122; }
-.contact-links a { color: #36c; }
-.site-footer { color: #54595d; background: #f8f9fa; border-top: 1px solid #c8ccd1; }
-.footer-content p { color: #54595d; }
-
 @media (max-width: 800px) {
-  .section { padding: 68px 0; }
-  .hero { padding: 68px 0; }
-  .wiki-header { grid-template-columns: 1fr; gap: 8px; padding: 8px 0; }
-  .navigation { justify-content: flex-start; overflow-x: auto; }
-  .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-  .profile-card { max-width: 540px; }
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
-  .about-grid { gap: 30px; }
+  .section { padding: 52px 0; }
+  .hero { padding: 42px 0 52px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .profile-card { max-width: 560px; }
+  .profile-photo { height: 340px; }
+  .skills-section .container, .experience-section .container { grid-template-columns: 1fr; gap: 22px; }
+  .skills-note { grid-column: 1; margin-top: -10px; }
+  .about-grid { gap: 22px; }
+  .section-heading-wide { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .contact-panel { gap: 28px; padding: 34px; }
 }
 
 @media (max-width: 640px) {
   .container { width: min(100% - 36px, var(--page-width)); }
-  .wiki-header { width: calc(100% - 36px); min-height: 62px; grid-template-columns: 1fr auto; }
-  .brand-text strong { font-size: 16px; }
-  .brand-text small { display: none; }
-  .wiki-globe { width: 36px; height: 36px; font-size: 21px; }
-  .menu-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 4px; color: white; background: var(--navy); cursor: pointer; }
-  .menu-toggle span { width: 17px; height: 2px; background: currentColor; }
-  .navigation { display: none; grid-column: 1 / -1; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding: 0 0 12px; }
-  .navigation.is-open { display: flex; }
-  .navigation a { padding: 10px 0; }
-  .hero h1 { font-size: clamp(24px, 7.5vw, 40px); }
+  .brand-text strong { font-size: 14px; }
+  .brand-text small { font-size: 10px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 48px); }
   .hero-description { font-size: 16px; }
-  .about-grid, .details-grid { grid-template-columns: 1fr; gap: 24px; }
-  .about-profile { flex-direction: column; }
-  .about-photo-card { width: 174px; align-self: center; }
-  .section-heading-wide { align-items: start; flex-direction: column; gap: 12px; }
-  .skills-grid { grid-template-columns: 1fr; }
-  .skill-card { min-height: unset; }
-  .process-grid, .offerings-grid { grid-template-columns: 1fr; }
-  .experience-item { grid-template-columns: 1fr; gap: 10px; }
-  .project-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .project-card-linkable { grid-template-columns: minmax(0, 1fr) 36px; }
-  .project-link { width: 36px; height: 36px; }
-  .footer-content { align-items: flex-start; flex-direction: column; justify-content: center; padding: 20px 0; }
+  .hero-description,
+  .about-copy p,
+  .section-heading-wide > p,
+  .experience-content ul,
+  .project-details > p:not(.card-kicker),
+  .feature-card p,
+  .detail-card > p:last-child,
+  .contact-content > p:not(.eyebrow) {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+  .about-copy p { font-size: 16px; line-height: 1.65; }
+  .about-copy p + p { font-size: 15px; }
+  .section-heading-wide > p,
+  .experience-content ul,
+  .project-details > p:not(.card-kicker),
+  .feature-card p,
+  .detail-card > p:last-child { font-size: 15px; }
+  .skill-tags span { font-size: 11px; }
+  .footer-content p { font-size: 11px; }
+  .hero-actions { gap: 8px; }
+  .button { min-height: 43px; padding: 0 13px; font-size: 13px; }
+  .hero-quick-links { gap: 10px 16px; }
+  .hero-quick-links a { font-size: 12px; }
+  .profile-card { padding: 12px; }
+  .profile-photo { height: 290px; }
+  .profile-facts div { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .profile-facts strong { text-align: left; }
+  .about-grid, .details-grid { grid-template-columns: 1fr; gap: 20px; }
+  .skills-grid, .process-grid, .offerings-grid, .projects-grid { grid-template-columns: 1fr; }
+  .skill-card { min-height: 0; }
+  .experience-item { grid-template-columns: 1fr; gap: 10px; padding: 18px; }
+  .project-card { min-height: 0; }
+  .contact-panel { grid-template-columns: 1fr; gap: 24px; padding: 28px 22px; }
+  .contact-links a { overflow-wrap: anywhere; }
+  .footer-content { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
 }
 </style>
