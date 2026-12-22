@@ -11,10 +11,13 @@ const menuOpen = ref(false)
 
 <template>
   <header class="site-header">
-    <div class="container header-content">
+    <div class="wiki-header">
       <a class="brand" href="#inicio" @click="menuOpen = false">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>{{ name }}</span>
+        <span class="wiki-globe" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong>{{ name }}</strong>
+          <small>ENCICLOPÉDIA PROFISSIONAL</small>
+        </span>
       </a>
 
       <button

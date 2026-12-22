@@ -27,12 +27,27 @@ const navigationLinks = [
 
     <main>
       <section id="inicio" class="hero section">
+        <div class="container wiki-article-tabs" aria-label="Secções do artigo">
+          <span>Artigo</span>
+          <a href="#contacto">Contacto</a>
+          <a href="#inicio">Ler</a>
+        </div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="eyebrow-line"></span> Portfolio profissional</p>
             <h1>{{ portfolio.name }}</h1>
-            <p class="hero-role">{{ portfolio.role }} <span>·</span> {{ portfolio.location }}</p>
+            <p class="wiki-lead"><strong>{{ portfolio.name }}</strong> é um {{ portfolio.role }} de {{ portfolio.location }}.</p>
             <p class="hero-description">{{ portfolio.introduction }}</p>
+            <nav class="wiki-toc" aria-label="Índice">
+              <strong>Índice</strong>
+              <ol>
+                <li><a href="#sobre">1 Quem sou</a></li>
+                <li><a href="#competencias">2 Competências</a></li>
+                <li><a href="#experiencia">3 Experiência</a></li>
+                <li><a href="#projectos">4 Projectos</a></li>
+                <li><a href="#como-trabalho">5 Como trabalho</a></li>
+                <li><a href="#oferta">6 Como posso contribuir</a></li>
+              </ol>
+            </nav>
             <div class="hero-actions">
               <a class="button button-primary" href="#experiencia">Ver projectos <UiIcon name="arrow-up-right" /></a>
               <a class="button button-secondary" href="#contacto">Falar comigo <UiIcon name="message" /></a>
@@ -40,7 +55,7 @@ const navigationLinks = [
             </div>
           </div>
 
-          <ProfileCard :location="portfolio.location" :education="portfolio.education.degree" />
+          <ProfileCard :location="portfolio.location" :education="portfolio.education.degree" :photo="profilePhoto" />
         </div>
       </section>
 
@@ -278,6 +293,9 @@ h1, h2, h3, p { margin-top: 0; }
 .skill-card h3 { margin: 13px 0 12px; font-size: 15px; font-weight: 700; }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
 .skill-tags span { display: inline-flex; padding: 5px 8px; border: 1px solid color-mix(in srgb, var(--tone-color, var(--blue)) 18%, white); border-radius: 5px; color: #42474e; background: color-mix(in srgb, var(--tone-color, var(--blue)) 6%, white); font-family: 'Spline Sans Mono', monospace; font-size: 10px; line-height: 1.3; }
+.skill-tags span { align-items: center; gap: 5px; }
+.tech-icon { display: inline-block; flex: 0 0 auto; object-fit: contain; }
+.inline-tech { display: inline-flex; align-items: center; gap: 3px; margin: 0 2px; white-space: nowrap; }
 .skills-note { margin: 13px 0 0; color: var(--muted); font-size: 11px; }
 .experience-list { border-top: 1px solid var(--line); }
 .experience-item { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 28px 0; border-bottom: 1px solid var(--line); }
@@ -329,9 +347,100 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-content > a { display: inline-flex; align-items: center; gap: 5px; color: var(--teal); font-size: 13px; text-decoration: none; }
 .footer-content > a svg { width: 15px; height: 15px; }
 
+/* Wikipedia-inspired article presentation */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #202122;
+  background: #f8f9fa;
+  --ink: #202122;
+  --navy: #202122;
+  --muted: #54595d;
+  --gold: #36c;
+  --sand: #a2a9b1;
+  --line: #a2a9b1;
+  --soft: #f8f9fa;
+  --blue: #36c;
+  --teal: #54595d;
+  --orange: #72777d;
+  --violet: #36c;
+  --page-width: 1080px;
+}
+
+body { background: #fff; }
+.site-header { height: auto; color: var(--ink); background: #fff; border-bottom: 1px solid #a2a9b1; }
+.wiki-header { width: min(1180px, calc(100% - 48px)); min-height: 72px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
+.brand { gap: 10px; color: var(--ink); font-family: Georgia, 'Times New Roman', serif; font-size: 17px; white-space: normal; }
+.wiki-globe { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 2px solid #202122; border-radius: 50%; font-family: Georgia, serif; font-size: 25px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-text strong { font-size: 21px; font-weight: 400; }
+.brand-text small { margin-top: 4px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 8px; letter-spacing: .12em; }
+.navigation { gap: 18px; }
+.navigation a { color: #36c; font-size: 13px; font-weight: 400; }
+.navigation a:hover, .navigation a:focus-visible { color: #2a4b8d; text-decoration: underline; }
+
+main { background: #fff; }
+.section { padding: 34px 0 48px; }
+.hero { background: #fff; border: 0; }
+.wiki-article-tabs { display: flex; gap: 0; margin-bottom: 8px; border-bottom: 1px solid #a2a9b1; }
+.wiki-article-tabs span, .wiki-article-tabs a { padding: 8px 12px; border: 0; color: #36c; background: transparent; font-size: 13px; text-decoration: none; }
+.wiki-article-tabs span { border-bottom: 2px solid #36c; color: #202122; }
+.wiki-article-tabs a:hover { text-decoration: underline; }
+.hero-grid { grid-template-columns: minmax(0, 1fr) 286px; gap: 28px; align-items: start; }
+.hero-copy h1 { width: 100%; margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid #a2a9b1; font-family: 'Linux Libertine', Georgia, 'Times New Roman', serif; font-size: 43px; font-weight: 400; letter-spacing: 0; line-height: 1.1; white-space: normal; }
+.wiki-lead { margin: 14px 0 8px; color: #202122; font-size: 14px; }
+.hero-description { max-width: none; margin: 0; color: #202122; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.6; }
+.wiki-toc { width: fit-content; min-width: 280px; margin: 18px 0 22px; padding: 8px 14px 10px; border: 1px solid #a2a9b1; background: #f8f9fa; font-size: 13px; }
+.wiki-toc > strong { display: block; margin-bottom: 4px; text-align: center; }
+.wiki-toc ol { margin: 0; padding-left: 18px; }
+.wiki-toc li { margin: 3px 0; }
+.wiki-toc a { color: #36c; text-decoration: none; }
+.wiki-toc a:hover { text-decoration: underline; }
+.hero-actions { margin-top: 20px; }
+.button { min-height: 34px; border-radius: 2px; font-size: 13px; }
+.button-primary { color: #36c; background: #f8f9fa; border: 1px solid #a2a9b1; }
+.button-primary:hover { color: #2a4b8d; background: #eaecf0; }
+.button-secondary { border-radius: 2px; }
+
+.profile-card { padding: 0; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; box-shadow: none; font-size: 12px; }
+.infobox-title { margin: 0; padding: 7px; background: #cedff2; font-weight: 700; text-align: center; }
+.infobox-photo { display: block; width: 180px; height: 210px; margin: 8px auto 3px; object-fit: cover; object-position: center 25%; }
+.infobox-caption { margin: 0 0 8px; text-align: center; }
+.profile-card table { width: 100%; border-collapse: collapse; }
+.profile-card th, .profile-card td { padding: 5px 7px; border-top: 1px solid #c8ccd1; vertical-align: top; }
+.profile-card th { width: 86px; text-align: left; background: #eaecf0; }
+.profile-card td svg { width: 12px; height: 12px; margin-right: 3px; vertical-align: -2px; }
+
+.section-muted { background: #fff; border: 0; }
+.section-heading h2, .contact-content h2 { font-family: 'Linux Libertine', Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: 0; }
+.section-heading h2 { margin: 18px 0 8px; padding-bottom: 3px; border-bottom: 1px solid #a2a9b1; font-size: 30px; }
+.eyebrow { color: #202122; font-family: Georgia, serif; letter-spacing: 0; text-transform: none; }
+.eyebrow-line { display: none; }
+.about-grid { grid-template-columns: 220px 1fr; }
+.about-profile { gap: 30px; }
+.about-copy p { color: #202122; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.6; }
+.about-photo-card { border-radius: 0; }
+.skills-grid { gap: 12px; }
+.skill-card { border: 1px solid #c8ccd1; border-top: 1px solid #c8ccd1; border-radius: 0; background: #fff; }
+.skill-card:hover { transform: none; box-shadow: none; }
+.experience-list { border-top: 1px solid #a2a9b1; }
+.experience-item { border-bottom: 1px solid #c8ccd1; }
+.process-grid, .offerings-grid { border-top: 1px solid #a2a9b1; }
+.feature-card { border-bottom: 1px solid #c8ccd1; }
+.detail-card { border-radius: 0; }
+.contact-section { color: #202122; background: #fff; text-align: left; border-top: 1px solid #a2a9b1; }
+.contact-content { align-items: flex-start; }
+.contact-content .eyebrow { color: #202122; }
+.contact-content h2 { border-bottom: 1px solid #a2a9b1; }
+.contact-content > p:not(.eyebrow) { color: #202122; }
+.contact-links a { color: #36c; }
+.site-footer { color: #54595d; background: #f8f9fa; border-top: 1px solid #c8ccd1; }
+.footer-content p { color: #54595d; }
+
 @media (max-width: 800px) {
   .section { padding: 68px 0; }
   .hero { padding: 68px 0; }
+  .wiki-header { grid-template-columns: 1fr; gap: 8px; padding: 8px 0; }
+  .navigation { justify-content: flex-start; overflow-x: auto; }
   .hero-grid { grid-template-columns: 1fr; gap: 38px; }
   .profile-card { max-width: 540px; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -340,10 +449,13 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (max-width: 640px) {
   .container { width: min(100% - 36px, var(--page-width)); }
-  .header-content { min-height: 62px; flex-wrap: wrap; }
+  .wiki-header { width: calc(100% - 36px); min-height: 62px; grid-template-columns: 1fr auto; }
+  .brand-text strong { font-size: 16px; }
+  .brand-text small { display: none; }
+  .wiki-globe { width: 36px; height: 36px; font-size: 21px; }
   .menu-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 4px; color: white; background: var(--navy); cursor: pointer; }
   .menu-toggle span { width: 17px; height: 2px; background: currentColor; }
-  .navigation { display: none; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding: 0 0 12px; }
+  .navigation { display: none; grid-column: 1 / -1; width: 100%; align-items: stretch; flex-direction: column; gap: 0; padding: 0 0 12px; }
   .navigation.is-open { display: flex; }
   .navigation a { padding: 10px 0; }
   .hero h1 { font-size: clamp(24px, 7.5vw, 40px); }

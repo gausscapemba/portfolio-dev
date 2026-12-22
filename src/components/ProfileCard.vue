@@ -1,27 +1,23 @@
 <script setup>
-import UiIcon from './UiIcon.vue'
-
 defineProps({
   location: { type: String, required: true },
   education: { type: String, required: true },
+  photo: { type: String, required: true },
 })
 </script>
 
 <template>
   <aside class="profile-card" aria-label="Resumo profissional">
-    <div class="profile-card-top">
-      <span class="profile-location"><span aria-hidden="true"></span>{{ location }}</span>
-      <span class="profile-initials" aria-hidden="true">GC</span>
-    </div>
-    <p class="card-kicker">O meu foco</p>
-    <h2>Do backend à interface.</h2>
-    <div class="profile-highlights">
-      <span><UiIcon name="server" /> APIs</span>
-      <span><UiIcon name="database" /> Dados</span>
-      <span><UiIcon name="check" /> Qualidade</span>
-    </div>
-    <div class="profile-facts">
-      <div><span>Formação</span><strong>{{ education }}</strong></div>
-    </div>
+    <p class="infobox-title">Gauss de Sousa Capemba</p>
+    <img class="infobox-photo" :src="photo" alt="Retrato de Gauss de Sousa Capemba" />
+    <p class="infobox-caption">Full Stack Developer</p>
+    <table>
+      <tbody>
+        <tr><th>Ocupação</th><td>Programador Full Stack</td></tr>
+        <tr><th>Localização</th><td>{{ location }}</td></tr>
+        <tr><th>Formação</th><td>{{ education }}</td></tr>
+        <tr><th>Especialidades</th><td>Backend e APIs<br />Frontend<br />Dados</td></tr>
+      </tbody>
+    </table>
   </aside>
 </template>
