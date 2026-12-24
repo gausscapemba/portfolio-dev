@@ -6,6 +6,7 @@ defineProps({
   skills: { type: Array, required: true },
   languages: { type: Array, required: true },
   education: { type: Array, required: true },
+  courses: { type: Array, required: true },
   photo: { type: String, required: true },
   locale: { type: String, default: 'pt' },
 })
@@ -39,6 +40,26 @@ defineProps({
           <div v-for="item in education" :key="`${item.title}-${item.period}`" class="sidebar-education-item">
             <strong>{{ item.title }}</strong>
             <span>{{ item.institution }} · {{ item.period }}</span>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="sidebar-courses-title">
+        <h3 id="sidebar-courses-title">{{ locale === 'pt' ? 'Cursos' : 'Courses' }}</h3>
+        <div class="sidebar-courses">
+          <div v-for="course in courses" :key="course.title" class="sidebar-course">
+            <strong>{{ course.title }}</strong>
+            <span>{{ course.institution }} · {{ course.period }}</span>
+            <div v-if="course.certificates" class="sidebar-course-links">
+              <a
+                v-for="(certificate, index) in course.certificates"
+                :key="certificate"
+                :href="certificate"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ course.certificates.length > 1 ? `${locale === 'pt' ? 'Certificado' : 'Certificate'} ${index + 1}` : (locale === 'pt' ? 'Certificado' : 'Certificate') }}
+              </a>
+            </div>
           </div>
         </div>
       </section>

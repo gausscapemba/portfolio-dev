@@ -43,6 +43,7 @@ function setLocale(nextLocale) {
         :skills="content.skillSummary"
         :languages="content.languages"
         :education="content.education"
+        :courses="content.courses"
         :photo="profilePhoto"
         :locale="locale"
       />
@@ -540,6 +541,11 @@ main { background: #fff; }
 .sidebar-education { display: grid; gap: 10px; margin: 10px 0 0; }
 .sidebar-education-item { display: grid; gap: 3px; font-size: 12px; line-height: 1.35; }
 .sidebar-education-item span { color: var(--muted); }
+.sidebar-courses { display: grid; gap: 12px; margin: 10px 0 0; }
+.sidebar-course { display: grid; gap: 3px; font-size: 12px; line-height: 1.35; }
+.sidebar-course span { color: var(--muted); }
+.sidebar-course-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.sidebar-course-links a { color: var(--primary); font-size: 11px; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .sidebar-navigation { position: relative; }
 .menu-toggle { display: none; }
 .navigation { position: static; display: flex; grid-column: auto; grid-row: auto; align-items: stretch; flex-direction: column; justify-content: flex-start; gap: 3px; padding: 0; }

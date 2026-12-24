@@ -23,6 +23,10 @@ export const portfolio = {
       { title: 'Licenciatura em Engenharia Informática', institution: 'Universidade de Luanda', period: '2021' },
       { title: 'IT Essentials', institution: 'Cisco', period: 'Dez 2024' },
     ],
+    courses: [
+      { title: 'Fundamentos de Python', institution: 'DIO', period: 'Jul 2024', detail: 'Ambiente de desenvolvimento, primeiros passos e linguagem Python', certificates: ['/certificates/dio/SXOISZGM.pdf', '/certificates/dio/dio1.pdf'] },
+      { title: 'Versionamento de Código com Git e GitHub', institution: 'DIO', period: 'Jul 2024', detail: '2 horas', certificates: ['/certificates/dio/UKS5ANBZ.pdf'] },
+    ],
     experience: [
       { company: 'Quimicoil', role: 'Programador Júnior', period: 'Jun 2026 — presente', description: 'Desenvolvimento de soluções internas de gestão e comunicação com Vue.js, Node.js/Express e MariaDB.', achievements: ['Modelação de dados e APIs REST.', 'Interfaces web e validação das funcionalidades.', 'Análise de requisitos e apoio técnico aos utilizadores.'] },
       { company: 'Quimicoil', role: 'Programador Estagiário', period: 'Jun 2025 — Jun 2026', description: 'Desenvolvimento de soluções internas de gestão e comunicação.', achievements: ['Modelação de dados e APIs REST.', 'Interfaces web, testes, validação e documentação.'] },
@@ -67,6 +71,10 @@ export const portfolio = {
     education: [
       { title: 'Bachelor’s degree in Computer Engineering', institution: 'Universidade de Luanda', period: '2021' },
       { title: 'IT Essentials', institution: 'Cisco', period: 'Dec 2024' },
+    ],
+    courses: [
+      { title: 'Python Fundamentals', institution: 'DIO', period: 'Jul 2024', detail: 'Development environment, first steps and Python language', certificates: ['/certificates/dio/SXOISZGM.pdf', '/certificates/dio/dio1.pdf'] },
+      { title: 'Code Versioning with Git and GitHub', institution: 'DIO', period: 'Jul 2024', detail: '2 hours', certificates: ['/certificates/dio/UKS5ANBZ.pdf'] },
     ],
     experience: [
       { company: 'Quimicoil', role: 'Junior Developer', period: 'Jun 2026 — present', description: 'Development of internal management and communications solutions with Vue.js, Node.js/Express and MariaDB.', achievements: ['Data modelling and REST APIs.', 'Web interfaces and feature validation.', 'Requirements analysis and technical support for users.'] },
