@@ -1,4 +1,5 @@
 <script setup>
+import { computed, ref } from 'vue'
 import { portfolio } from './data/portfolio.js'
 import profilePhoto from '../foto.png'
 import FeatureCard from './components/FeatureCard.vue'
@@ -6,25 +7,44 @@ import ProfileCard from './components/ProfileCard.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SectionHeading from './components/SectionHeading.vue'
 import SiteHeader from './components/SiteHeader.vue'
+import ExperienceItem from './components/ExperienceItem.vue'
 
-const navigationLinks = [
-  { label: 'Projectos', href: '#projectos' },
-  { label: 'Serviços', href: '#oferta' },
-  { label: 'Quem sou', href: '#sobre' },
-  { label: 'Contacto', href: '#contacto' },
-]
+let savedLocale = null
+try {
+  savedLocale = typeof localStorage !== 'undefined' ? localStorage.getItem('portfolio-locale') : null
+} catch {
+  savedLocale = null
+}
+const locale = ref(savedLocale === 'en' ? 'en' : 'pt')
+if (typeof document !== 'undefined') document.documentElement.lang = locale.value
+const content = computed(() => portfolio[locale.value])
+const ui = computed(() => content.value.ui)
+const navigationLinks = computed(() => [
+  { label: ui.value.projectsNav, href: '#projectos' },
+  { label: ui.value.servicesNav, href: '#oferta' },
+  { label: ui.value.aboutNav, href: '#sobre' },
+  { label: ui.value.contactNav, href: '#contacto' },
+])
+
+function setLocale(nextLocale) {
+  locale.value = nextLocale
+  localStorage.setItem('portfolio-locale', nextLocale)
+  document.documentElement.lang = nextLocale
+}
 </script>
 
 <template>
   <div class="portfolio-layout">
     <aside class="portfolio-sidebar">
       <ProfileCard
-        :name="portfolio.name"
-        :role="portfolio.role"
-        :location="portfolio.location"
-        :skills="portfolio.skillSummary"
-        :languages="portfolio.languages"
+        :name="portfolio.shared.name"
+        :role="content.role"
+        :location="content.location"
+        :skills="content.skillSummary"
+        :languages="content.languages"
+        :education="content.education"
         :photo="profilePhoto"
+        :locale="locale"
       />
     </aside>
 
@@ -34,15 +54,15 @@ const navigationLinks = [
           <div class="container hero-grid">
             <div class="hero-copy">
               <div class="hero-status">
-                <span class="availability"><span class="availability-dot" aria-hidden="true"></span>Disponível para projectos e equipas</span>
+                <span class="availability"><span class="availability-dot" aria-hidden="true"></span>{{ content.availability }}</span>
               </div>
-              <h1>{{ portfolio.name }}</h1>
-              <p class="hero-role">{{ portfolio.role }}</p>
-              <p class="hero-description">{{ portfolio.introduction }}</p>
+              <h1>{{ portfolio.shared.name }}</h1>
+              <p class="hero-role">{{ content.role }}</p>
+              <p class="hero-description">{{ content.introduction }}</p>
               <div class="hero-actions">
-                <a class="button button-primary" href="#projectos">Ver projectos</a>
-                <a class="button button-secondary" href="#contacto">Falar comigo</a>
-                <a class="button button-secondary button-cv" href="/cv-gauss-capemba.pdf" target="_blank" rel="noopener">Meu currículo</a>
+                <a class="button button-primary" href="#projectos">{{ ui.projects }}</a>
+                <a class="button button-secondary" href="#contacto">{{ ui.contact }}</a>
+                <a class="button button-secondary button-cv" :href="locale === 'pt' ? '/cv-gauss-capemba.pdf' : '/cv-gauss-capemba-en.pdf'" target="_blank" rel="noopener">{{ ui.cv }}</a>
               </div>
             </div>
           </div>
@@ -51,16 +71,17 @@ const navigationLinks = [
         <section id="projectos" class="section">
           <div class="container">
             <SectionHeading
-              eyebrow="Projectos seleccionados"
-              title="Projectos"
-              description="Soluções criadas para necessidades reais de candidatos, leitores e empreendedores."
+              :eyebrow="ui.projectsEyebrow"
+              :title="ui.projectsTitle"
+              :description="ui.projectsDescription"
               split
             />
             <div class="projects-grid">
               <ProjectCard
-                v-for="project in portfolio.projects"
+                v-for="project in content.projects"
                 :key="project.name"
                 :project="project"
+                :locale="locale"
               />
             </div>
           </div>
@@ -69,14 +90,14 @@ const navigationLinks = [
         <section id="oferta" class="section section-muted">
           <div class="container">
             <SectionHeading
-              eyebrow="Serviços"
-              title="Como posso contribuir?"
-              description="Transformo necessidades do negócio em aplicações web e integrações úteis no trabalho diário."
+              :eyebrow="ui.servicesEyebrow"
+              :title="ui.servicesTitle"
+              :description="ui.servicesDescription"
               split
             />
             <div class="offerings-grid">
               <FeatureCard
-                v-for="(item, index) in portfolio.offerings"
+                v-for="(item, index) in content.offerings"
                 :key="item.title"
                 :item="item"
                 :tone="index"
@@ -87,11 +108,20 @@ const navigationLinks = [
 
         <section id="sobre" class="section">
           <div class="container about-grid">
-            <SectionHeading eyebrow="" title="Quem sou" />
+            <SectionHeading eyebrow="" :title="ui.aboutNav" />
             <div class="about-profile">
               <div class="about-copy">
-                <p>{{ portfolio.profile }}</p>
+                <p>{{ content.profile }}</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="experiencia" class="section experience-section">
+          <div class="container">
+            <SectionHeading :eyebrow="ui.experienceEyebrow" :title="ui.experienceTitle" />
+            <div class="experience-list">
+              <ExperienceItem v-for="item in content.experience" :key="item.company" :item="item" />
             </div>
           </div>
         </section>
@@ -99,14 +129,15 @@ const navigationLinks = [
         <section id="contacto" class="contact-section section">
           <div class="container contact-panel">
             <div class="contact-content">
-              <p class="eyebrow">Próximo passo</p>
-              <h2>Tem um desafio digital?</h2>
-              <p>Se precisa de uma aplicação web, de integrar dados ou de reforço técnico para a sua equipa, vamos conversar.</p>
+              <p class="eyebrow">{{ ui.contactEyebrow }}</p>
+              <h2>{{ ui.contactTitle }}</h2>
+              <p>{{ ui.contactDescription }}</p>
             </div>
             <div class="contact-links">
-              <a class="contact-email" :href="`mailto:${portfolio.email}`">{{ portfolio.email }}</a>
-              <a :href="`tel:${portfolio.phone.replaceAll(' ', '')}`">{{ portfolio.phone }}</a>
-              <a :href="portfolio.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn · Gauss Capemba</a>
+              <a class="contact-email" :href="`mailto:${portfolio.shared.email}`">{{ portfolio.shared.email }}</a>
+              <a :href="`tel:${portfolio.shared.phone.replaceAll(' ', '')}`">{{ portfolio.shared.phone }}</a>
+              <a :href="portfolio.shared.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn · Gauss Capemba</a>
+              <a :href="portfolio.shared.githubUrl" target="_blank" rel="noopener noreferrer">GitHub · gausscapemba</a>
             </div>
           </div>
         </section>
@@ -115,16 +146,23 @@ const navigationLinks = [
       <footer class="site-footer">
         <div class="container footer-content">
           <div>
-            <strong>{{ portfolio.name }}</strong>
-            <p>{{ portfolio.role }} · {{ portfolio.location }}</p>
+            <strong>{{ portfolio.shared.name }}</strong>
+            <p>{{ content.role }} · {{ content.location }}</p>
           </div>
-          <a href="#inicio">Voltar ao início</a>
+          <a href="#inicio">{{ ui.backToTop }}</a>
         </div>
       </footer>
     </div>
     <aside class="portfolio-navigation-sidebar">
-      <SiteHeader :links="navigationLinks" />
-      <a class="sidebar-contact" href="#contacto">Falar comigo</a>
+      <div class="language-switcher" role="group" :aria-label="locale === 'pt' ? 'Idioma' : 'Language'">
+        <span class="language-label">{{ locale === 'pt' ? 'Idioma' : 'Language' }}</span>
+        <div class="language-options">
+          <button type="button" :class="{ active: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
+          <button type="button" :class="{ active: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
+        </div>
+      </div>
+      <SiteHeader :links="navigationLinks" :locale="locale" />
+      <a class="sidebar-contact" href="#contacto">{{ ui.contact }}</a>
     </aside>
   </div>
 </template>
@@ -280,6 +318,11 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-content > a svg { width: 15px; height: 15px; }
 
 main { background: #fff; }
+.language-switcher { display: grid; gap: 7px; margin-bottom: 22px; }
+.language-label { color: var(--muted); font-family: 'Reddit Mono', monospace; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.language-options { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: #f7f7f7; }
+.language-switcher button { min-height: 34px; border: 0; border-radius: 6px; color: var(--muted); background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; }
+.language-switcher button.active { color: #fff; background: var(--primary); }
 .container { width: min(var(--page-width), calc(100% - 48px)); }
 .site-header { position: sticky; z-index: 20; top: 0; color: var(--ink); background: #fff; border-bottom: 1px solid var(--line); }
 .header-content { min-height: 72px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; }
@@ -494,6 +537,9 @@ main { background: #fff; }
 .sidebar-languages { display: grid; gap: 8px; margin: 10px 0 0; }
 .sidebar-language { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
 .sidebar-language span { color: var(--muted); text-align: right; }
+.sidebar-education { display: grid; gap: 10px; margin: 10px 0 0; }
+.sidebar-education-item { display: grid; gap: 3px; font-size: 12px; line-height: 1.35; }
+.sidebar-education-item span { color: var(--muted); }
 .sidebar-navigation { position: relative; }
 .menu-toggle { display: none; }
 .navigation { position: static; display: flex; grid-column: auto; grid-row: auto; align-items: stretch; flex-direction: column; justify-content: flex-start; gap: 3px; padding: 0; }
@@ -512,6 +558,9 @@ main { background: #fff; }
   .portfolio-sidebar { position: relative; z-index: 30; height: auto; min-height: 68px; gap: 12px; overflow: visible; padding: 9px 70px 14px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
   .portfolio-navigation-sidebar { position: absolute; z-index: 40; top: 12px; right: 14px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; }
   .portfolio-navigation-sidebar .sidebar-contact { display: none; }
+  .portfolio-navigation-sidebar .language-switcher { position: fixed; z-index: 45; top: 12px; right: 70px; margin: 0; }
+  .portfolio-navigation-sidebar .language-label { display: none; }
+  .portfolio-navigation-sidebar .language-options { width: 92px; background: #fff; box-shadow: 0 4px 16px rgb(11 29 58 / 12%); }
   .profile-card { display: grid; min-width: 0; grid-template-columns: 48px minmax(0, 1fr); align-items: center; column-gap: 10px; }
   .profile-photo { width: 48px; height: 48px; grid-column: 1; grid-row: 1 / span 2; margin: 0; }
   .sidebar-name { grid-column: 2; font-size: 16px; text-align: left; }
