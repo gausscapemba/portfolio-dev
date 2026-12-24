@@ -1,4 +1,5 @@
-import { createApp } from 'vue'
+import { createApp, createSSRApp } from 'vue'
 import App from './App.vue'
 
-createApp(App).mount('#app')
+const app = import.meta.env.PROD ? createSSRApp(App) : createApp(App)
+app.mount('#app')
