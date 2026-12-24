@@ -1,27 +1,36 @@
 <script setup>
 defineProps({
-  education: { type: String, required: true },
-  institution: { type: String, required: true },
+  name: { type: String, required: true },
+  role: { type: String, required: true },
+  location: { type: String, required: true },
+  skills: { type: Array, required: true },
   languages: { type: Array, required: true },
   photo: { type: String, required: true },
 })
 </script>
 
 <template>
-  <aside class="profile-card" aria-label="Resumo profissional">
-    <img class="profile-photo" :src="photo" alt="Retrato de Gauss de Sousa Capemba" />
-    <div class="profile-facts">
-      <div><span>Ocupação</span><strong>Programador Full Stack</strong></div>
-      <div><span>Formação</span><strong>{{ education }} · {{ institution }}</strong></div>
-      <div><span>Especialidades</span><strong>Backend, APIs, Frontend, Dados</strong></div>
-      <div>
-        <span>Idiomas</span>
-        <strong>
-          <template v-for="(language, index) in languages" :key="language.name">
-            {{ language.name }} ({{ language.level }})<span v-if="index < languages.length - 1"> · </span>
-          </template>
-        </strong>
-      </div>
+  <section class="profile-card" aria-label="Resumo profissional">
+    <img class="profile-photo" :src="photo" :alt="`Retrato de ${name}`" />
+    <h2 class="sidebar-name">{{ name }}</h2>
+    <p class="sidebar-role">{{ role }}</p>
+    <p class="sidebar-location">{{ location }}</p>
+    <div class="sidebar-details">
+      <section aria-labelledby="sidebar-skills-title">
+        <h3 id="sidebar-skills-title">O que sei fazer</h3>
+        <ul class="sidebar-skills">
+          <li v-for="skill in skills" :key="skill">{{ skill }}</li>
+        </ul>
+      </section>
+      <section aria-labelledby="sidebar-languages-title">
+        <h3 id="sidebar-languages-title">Idiomas</h3>
+        <div class="sidebar-languages">
+          <div v-for="language in languages" :key="language.name" class="sidebar-language">
+            <strong>{{ language.name }}</strong>
+            <span>{{ language.level }}</span>
+          </div>
+        </div>
+      </section>
     </div>
-  </aside>
+  </section>
 </template>

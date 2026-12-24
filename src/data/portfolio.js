@@ -5,106 +5,40 @@ export const portfolio = {
   email: 'gausscapemba@gmail.com',
   phone: '+244 935 395 394',
   linkedinUrl: 'https://linkedin.com/in/gauss-de-sousa-capemba',
-  profile: 'Sou Full Stack Developer em Luanda e licenciado em Engenharia Informática. Tenho experiência no desenvolvimento de sistemas internos, APIs e interfaces, além de experiência no ensino e na coordenação de cursos. Trabalho com tecnologias como Vue.js, Node.js, Express e MariaDB.',
-  introduction: 'Desenvolvo aplicações web, APIs e sistemas internos. Estou disponível para conversar sobre oportunidades profissionais, parcerias e projectos freelance.',
-  education: {
-    degree: 'Licenciatura em Engenharia Informática',
-    institution: 'Universidade de Luanda',
-    year: '2021',
-  },
+  profile: 'Já desenvolvi portais de contactos e sistemas para gestão de activos, frota e stock. Desde o levantamento dos requisitos até aos testes, procuro que cada solução acompanhe o fluxo real da equipa e seja simples de utilizar.',
+  introduction: 'Ajudo equipas a organizar dados e simplificar operações com aplicações web, APIs e sistemas internos — do backend à interface.',
   languages: [
     { name: 'Português', level: 'Nativo' },
     { name: 'Inglês', level: 'Intermédio' },
   ],
-  skills: [
-    { name: 'Backend & APIs', icon: 'server', items: ['Node.js', 'Express', 'Laravel', 'REST', 'JWT'] },
-    { name: 'Frontend', icon: 'layout', items: ['Vue.js', 'HTML5', 'CSS3', 'JavaScript', 'PHP', 'Python', 'AngularJS*'] },
-    { name: 'Dados', icon: 'database', items: ['MySQL', 'MariaDB', 'PostgreSQL', 'Modelagem relacional'] },
-    { name: 'Qualidade', icon: 'check', items: ['Testes unitários', 'Integração', 'Regressão', 'Documentação'] },
-    { name: 'Ferramentas & cloud', icon: 'cloud', items: ['Git', 'Docker', 'Postman', 'Jira', 'Render', 'Vercel', 'n8n'] },
-    { name: 'IA no desenvolvimento', icon: 'sparkles', items: ['Codex', 'Claude', 'ChatGPT', 'Multi-agentes'] },
-  ],
-  approach: [
-    {
-      title: 'Compreender o contexto',
-      description: 'Alinho expectativas, clarifico requisitos e compreendo as necessidades da equipa.',
-      icon: 'message',
-    },
-    {
-      title: 'Definir a abordagem',
-      description: 'Planeamos a estrutura dos dados, as APIs e a interface de acordo com o projecto.',
-      icon: 'route',
-    },
-    {
-      title: 'Desenvolver e validar',
-      description: 'Desenvolvo, testo e ajusto com base no feedback.',
-      icon: 'code',
-    },
-    {
-      title: 'Entregar e apoiar',
-      description: 'Documento a solução e apoio quem vai utilizá-la.',
-      icon: 'check',
-    },
+  skillSummary: [
+    'Full Stack: Vue.js, Node.js e Express',
+    'APIs REST e integração de dados',
+    'Requisitos, testes e documentação',
   ],
   offerings: [
     {
-      title: 'Desenvolvimento Full Stack',
-      description: 'Aplicações web e sistemas internos, do backend à interface.',
-      icon: 'layout',
+      title: 'Aplicações e sistemas internos',
+      description: 'Transformo necessidades da equipa em ferramentas web que organizam processos e informação.',
     },
     {
-      title: 'APIs e bases de dados',
-      description: 'Serviços REST e dados relacionais bem estruturados.',
-      icon: 'database',
-    },
-    {
-      title: 'Qualidade e validação',
-      description: 'Testes e documentação para entregas fiáveis.',
-      icon: 'check',
-    },
-    {
-      title: 'Colaboração em equipas e projectos',
-      description: 'Reforço técnico para equipas e desenvolvimento de projectos por parceria ou freelance.',
-      icon: 'users',
-    },
-  ],
-  experience: [
-    {
-      company: 'Quimicoil',
-      period: 'Jun 2026 — presente',
-      title: 'Programador Júnior (efectivo)',
-      previousRole: 'Programador Estagiário · Jun 2025 — Jun 2026',
-      icon: 'briefcase',
-      achievements: [
-        'Portal interno de contactos — Vue.js, Node.js/Express.',
-        'Gestão de activos, frota e stock — Vue.js, Node.js/Express, MariaDB.',
-        'Requisitos, testes, documentação e apoio aos utilizadores.',
-      ],
-    },
-    {
-      company: 'Instituto Politécnico Privado Mukweto',
-      period: '2023 — 2025',
-      title: 'Coordenador do curso de Informática, Professor e Orientador',
-      icon: 'school',
-      achievements: [
-        'Coordenação do curso e ensino de TIC, programação e reparação informática.',
-        'Orientação de trabalhos de fim de curso, do tema à apresentação.',
-      ],
+      title: 'APIs e integração de dados',
+      description: 'Ligo aplicações e bases de dados para tornar a informação mais acessível e útil ao negócio.',
     },
   ],
   projects: [
     {
       name: 'FastCV',
-      description: 'Plataforma gratuita de criação de currículos, pensada para ajudar quem enfrenta dificuldades em preparar um currículo.',
+      description: 'Ajuda candidatos a estruturar e apresentar o currículo numa plataforma gratuita, sem começar do zero.',
       url: 'https://fastcv-kohl.vercel.app',
     },
     {
       name: 'TouperaBooks',
-      description: 'Aplicação para gerir colecções pessoais de livros, acompanhar o progresso da leitura e encontrar conteúdos para estudar de forma mais direccionada.',
+      description: 'Reúne colecção, progresso de leitura e conteúdos de estudo para ajudar leitores a organizar o seu percurso.',
     },
     {
       name: 'NomeSeguro',
-      description: 'Plataforma para verificar nomes empresariais junto do Guiché Único e sugerir opções alinhadas com cada negócio.',
+      description: 'Permite verificar nomes empresariais junto do Guiché Único e descobrir alternativas alinhadas ao negócio.',
     },
   ],
 }

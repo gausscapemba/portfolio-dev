@@ -1,199 +1,131 @@
 <script setup>
 import { portfolio } from './data/portfolio.js'
 import profilePhoto from '../foto.png'
-import ExperienceItem from './components/ExperienceItem.vue'
 import FeatureCard from './components/FeatureCard.vue'
 import ProfileCard from './components/ProfileCard.vue'
 import ProjectCard from './components/ProjectCard.vue'
 import SectionHeading from './components/SectionHeading.vue'
-import SkillCard from './components/SkillCard.vue'
 import SiteHeader from './components/SiteHeader.vue'
-import UiIcon from './components/UiIcon.vue'
 
 const navigationLinks = [
+  { label: 'Projectos', href: '#projectos' },
+  { label: 'Serviços', href: '#oferta' },
   { label: 'Quem sou', href: '#sobre' },
-  { label: 'Competências', href: '#competencias' },
-  { label: 'Experiência', href: '#experiencia' },
-  { label: 'Projectos & Cases', href: '#projectos' },
-  { label: 'Como trabalho', href: '#como-trabalho' },
+  { label: 'Contacto', href: '#contacto' },
 ]
 </script>
 
 <template>
-  <div>
-    <SiteHeader :name="portfolio.name" :role="portfolio.role" :links="navigationLinks" />
+  <div class="portfolio-layout">
+    <aside class="portfolio-sidebar">
+      <ProfileCard
+        :name="portfolio.name"
+        :role="portfolio.role"
+        :location="portfolio.location"
+        :skills="portfolio.skillSummary"
+        :languages="portfolio.languages"
+        :photo="profilePhoto"
+      />
+    </aside>
 
-    <main>
-      <section id="inicio" class="hero section">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="hero-status">
-              <span class="location-chip">{{ portfolio.location }}</span>
-              <span class="availability">Disponível para projectos e equipas</span>
-            </div>
-            <h1>{{ portfolio.name }}</h1>
-            <p class="hero-description">{{ portfolio.introduction }}</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#projectos">Ver projectos <UiIcon name="arrow-up-right" /></a>
-              <a class="button button-secondary" href="#contacto">Falar comigo <UiIcon name="message" /></a>
-              <a class="button button-secondary button-cv" href="/cv-gauss-capemba.pdf" target="_blank" rel="noopener"><UiIcon name="download" /> CV</a>
-            </div>
-            <nav class="hero-quick-links" aria-label="Navegação rápida">
-              <a href="#sobre">Quem sou</a>
-              <a href="#competencias">Competências</a>
-              <a href="#experiencia">Experiência</a>
-              <a href="#projectos">Projectos & Cases</a>
-              <a href="#como-trabalho">Como trabalho</a>
-              <a href="#oferta">Colaboração</a>
-            </nav>
-          </div>
-
-          <ProfileCard
-            :education="portfolio.education.degree"
-            :institution="portfolio.education.institution"
-            :languages="portfolio.languages"
-            :photo="profilePhoto"
-          />
-        </div>
-      </section>
-
-      <section id="sobre" class="section section-muted">
-        <div class="container about-grid">
-          <SectionHeading eyebrow="" title="Quem sou" />
-          <div class="about-profile">
-            <div class="about-copy">
-              <p>{{ portfolio.profile }}</p>
-              <p>Acredito em desenvolver soluções que resolvam problemas reais e sejam claras para quem as utiliza. Valorizo a colaboração com equipas, a comunicação e a qualidade em cada etapa do desenvolvimento.</p>
-              <a class="text-link" href="#experiencia">Ver a minha experiência <span aria-hidden="true">→</span></a>
+    <div class="portfolio-main">
+      <main>
+        <section id="inicio" class="hero section">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="hero-status">
+                <span class="availability"><span class="availability-dot" aria-hidden="true"></span>Disponível para projectos e equipas</span>
+              </div>
+              <h1>{{ portfolio.name }}</h1>
+              <p class="hero-role">{{ portfolio.role }}</p>
+              <p class="hero-description">{{ portfolio.introduction }}</p>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#projectos">Ver projectos</a>
+                <a class="button button-secondary" href="#contacto">Falar comigo</a>
+                <a class="button button-secondary button-cv" href="/cv-gauss-capemba.pdf" target="_blank" rel="noopener">Meu currículo</a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="competencias" class="section skills-section">
-        <div class="container">
-          <SectionHeading
-            eyebrow="Competências"
-            title="O que sei fazer"
-            split
-          />
-          <div class="skills-grid">
-            <SkillCard v-for="(group, index) in portfolio.skills" :key="group.name" :group="group" :tone="index" />
-          </div>
-          <p class="skills-note">* AngularJS: familiaridade</p>
-        </div>
-      </section>
-
-      <section id="experiencia" class="section section-muted experience-section">
-        <div class="container">
-          <SectionHeading
-            eyebrow="Experiência"
-            title="O que já fiz"
-            split
-          />
-          <div class="experience-list">
-            <ExperienceItem v-for="item in portfolio.experience" :key="item.company" :item="item" />
-          </div>
-        </div>
-      </section>
-
-      <section id="projectos" class="section">
-        <div class="container">
-          <SectionHeading
-            eyebrow="Projectos seleccionados"
-            title="Projectos"
-            description="Soluções que desenvolvi para responder a necessidades concretas."
-            split
-          />
-          <div class="projects-grid">
-            <ProjectCard
-              v-for="project in portfolio.projects"
-              :key="project.name"
-              :project="project"
+        <section id="projectos" class="section">
+          <div class="container">
+            <SectionHeading
+              eyebrow="Projectos seleccionados"
+              title="Projectos"
+              description="Soluções criadas para necessidades reais de candidatos, leitores e empreendedores."
+              split
             />
-          </div>
-        </div>
-      </section>
-
-      <section id="como-trabalho" class="section section-muted">
-        <div class="container">
-          <SectionHeading
-            eyebrow="Como faço"
-            title="O seu desafio é o ponto de partida."
-            description="Você traz o desafio. Eu ajudo a encontrar o caminho."
-            split
-          />
-          <div class="process-grid">
-            <FeatureCard
-              v-for="(item, index) in portfolio.approach"
-              :key="item.title"
-              :item="item"
-              :tone="index"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="oferta" class="section">
-        <div class="container">
-          <SectionHeading
-            eyebrow="Colaboração"
-            title="Como posso contribuir?"
-            description="Para equipas que procuram reforço técnico e parceiros para tirar projectos do papel."
-            split
-          />
-          <div class="offerings-grid">
-            <FeatureCard
-              v-for="(item, index) in portfolio.offerings"
-              :key="item.title"
-              :item="item"
-              :tone="index"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-muted">
-        <div class="container details-grid">
-          <article class="detail-card">
-            <p class="eyebrow"><span class="icon-box icon-box-small"><UiIcon name="school" /></span> Formação</p>
-            <h2>{{ portfolio.education.degree }}</h2>
-            <p>{{ portfolio.education.institution }} <span>·</span> {{ portfolio.education.year }}</p>
-          </article>
-          <article class="detail-card">
-            <p class="eyebrow"><span class="icon-box icon-box-small"><UiIcon name="globe" /></span> Idiomas</p>
-            <div v-for="language in portfolio.languages" :key="language.name" class="language-row">
-              <strong>{{ language.name }}</strong><span>{{ language.level }}</span>
+            <div class="projects-grid">
+              <ProjectCard
+                v-for="project in portfolio.projects"
+                :key="project.name"
+                :project="project"
+              />
             </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="contacto" class="contact-section section">
-        <div class="container contact-panel">
-          <div class="contact-content">
-            <p class="eyebrow">Próximo passo</p>
-            <h2>Vamos conversar?</h2>
-            <p>Está a recrutar, a formar uma equipa ou procura um parceiro para um projecto? Entre em contacto.</p>
           </div>
-          <div class="contact-links">
-            <a class="contact-email" :href="`mailto:${portfolio.email}`"><UiIcon name="mail" /> {{ portfolio.email }} <UiIcon name="arrow-up-right" /></a>
-            <a :href="`tel:${portfolio.phone.replaceAll(' ', '')}`"><UiIcon name="phone" /> {{ portfolio.phone }}</a>
-            <a :href="portfolio.linkedinUrl" target="_blank" rel="noopener noreferrer"><UiIcon name="linkedin" /> LinkedIn · Gauss Capemba</a>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <footer class="site-footer">
-      <div class="container footer-content">
-        <div>
-          <strong>{{ portfolio.name }}</strong>
-          <p>{{ portfolio.role }} · {{ portfolio.location }}</p>
+        <section id="oferta" class="section section-muted">
+          <div class="container">
+            <SectionHeading
+              eyebrow="Serviços"
+              title="Como posso contribuir?"
+              description="Transformo necessidades do negócio em aplicações web e integrações úteis no trabalho diário."
+              split
+            />
+            <div class="offerings-grid">
+              <FeatureCard
+                v-for="(item, index) in portfolio.offerings"
+                :key="item.title"
+                :item="item"
+                :tone="index"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="sobre" class="section">
+          <div class="container about-grid">
+            <SectionHeading eyebrow="" title="Quem sou" />
+            <div class="about-profile">
+              <div class="about-copy">
+                <p>{{ portfolio.profile }}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contacto" class="contact-section section">
+          <div class="container contact-panel">
+            <div class="contact-content">
+              <p class="eyebrow">Próximo passo</p>
+              <h2>Tem um desafio digital?</h2>
+              <p>Se precisa de uma aplicação web, de integrar dados ou de reforço técnico para a sua equipa, vamos conversar.</p>
+            </div>
+            <div class="contact-links">
+              <a class="contact-email" :href="`mailto:${portfolio.email}`">{{ portfolio.email }}</a>
+              <a :href="`tel:${portfolio.phone.replaceAll(' ', '')}`">{{ portfolio.phone }}</a>
+              <a :href="portfolio.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn · Gauss Capemba</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-content">
+          <div>
+            <strong>{{ portfolio.name }}</strong>
+            <p>{{ portfolio.role }} · {{ portfolio.location }}</p>
+          </div>
+          <a href="#inicio">Voltar ao início</a>
         </div>
-        <a href="#inicio">Voltar ao início <UiIcon name="arrow-up-right" /></a>
-      </div>
-    </footer>
+      </footer>
+    </div>
+    <aside class="portfolio-navigation-sidebar">
+      <SiteHeader :links="navigationLinks" />
+      <a class="sidebar-contact" href="#contacto">Falar comigo</a>
+    </aside>
   </div>
 </template>
 
@@ -202,21 +134,24 @@ const navigationLinks = [
 
 :root {
   font-family: 'Overpass', sans-serif;
-  color: #1f1a18;
+  color: #0B1D3A;
   background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --ink: #1f1a18;
-  --navy: #b40004;
-  --muted: #5c403b;
-  --gold: #b40004;
-  --sand: #e6bdb7;
-  --line: #e6bdb7;
-  --soft: #fdf1ed;
-  --blue: #b40004;
-  --teal: #d9261c;
-  --orange: #a73a00;
-  --violet: #b40004;
+  --primary: #0B1D3A;
+  --neutral: #E5E5E5;
+  --sky: #87CEEB;
+  --ink: var(--primary);
+  --navy: var(--primary);
+  --muted: color-mix(in srgb, var(--primary) 72%, white);
+  --gold: var(--sky);
+  --sand: var(--neutral);
+  --line: var(--neutral);
+  --soft: var(--neutral);
+  --blue: var(--primary);
+  --teal: var(--sky);
+  --orange: var(--primary);
+  --violet: var(--primary);
   --page-width: 1120px;
 }
 
@@ -349,15 +284,15 @@ main { background: #fff; }
 .site-header { position: sticky; z-index: 20; top: 0; color: var(--ink); background: #fff; border-bottom: 1px solid var(--line); }
 .header-content { min-height: 72px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-family: 'Overpass', sans-serif; font-size: 15px; text-decoration: none; white-space: nowrap; }
-.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; color: #fff; background: #b40004; font-family: 'Fraunces', serif; font-size: 17px; }
+.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; color: #fff; background: var(--primary); font-family: 'Fraunces', serif; font-size: 17px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-text strong { font-size: 15px; font-weight: 600; }
 .brand-text small { margin-top: 3px; color: var(--muted); font-family: 'Reddit Mono', monospace; font-size: 10px; letter-spacing: .02em; }
 .navigation { display: flex; align-items: center; justify-content: center; gap: clamp(12px, 2vw, 25px); }
 .navigation a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; transition: color .15s ease; }
-.navigation a:hover, .navigation a:focus-visible { color: #b40004; }
-.header-contact { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 17px; border-radius: 9px; color: #fff; background: #b40004; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .15s ease; }
-.header-contact:hover { background: #d9261c; }
+.navigation a:hover, .navigation a:focus-visible { color: var(--primary); }
+.header-contact { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 17px; border-radius: 9px; color: #fff; background: var(--primary); font-size: 14px; font-weight: 700; text-decoration: none; transition: color .15s ease, background .15s ease; }
+.header-contact:hover { color: var(--primary); background: var(--sky); }
 .menu-toggle { display: none; }
 
 .section { padding: 64px 0; }
@@ -365,22 +300,23 @@ main { background: #fff; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr); gap: 48px; align-items: start; }
 .hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
 .hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.location-chip { padding: 6px 12px; border-radius: 999px; color: var(--muted); background: #fbd8d2; font-size: 12px; font-weight: 600; }
-.availability { color: #a73a00; font-family: 'Reddit Mono', monospace; font-size: 11px; }
+.location-chip { padding: 6px 12px; border-radius: 999px; color: var(--primary); background: var(--sky); font-size: 12px; font-weight: 600; }
+.availability { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 999px; color: var(--primary); background: var(--neutral); font-family: 'Reddit Mono', monospace; font-size: 11px; }
+.availability-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--sky); }
 .hero h1 { max-width: 650px; margin: 24px 0 0; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: clamp(42px, 5vw, 58px); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; white-space: normal; }
 .hero-description { max-width: 640px; margin: 22px 0 0; color: var(--muted); font-size: 18px; line-height: 1.6; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 18px; border: 1px solid transparent; border-radius: 9px; font-size: 14px; font-weight: 700; text-decoration: none; transition: color .15s ease, background .15s ease, border-color .15s ease; }
 .button svg { width: 17px; height: 17px; }
-.button-primary { color: #fff; background: #b40004; }
-.button-primary:hover { background: #d9261c; }
+.button-primary { color: #fff; background: var(--primary); }
+.button-primary:hover { color: var(--primary); background: var(--sky); }
 .button-secondary { color: var(--ink); background: #fff; border-color: var(--line); }
 .button-secondary:hover { background: var(--soft); }
-.button-cv { color: #b40004; border-color: transparent; }
+.button-cv { color: var(--primary); border-color: transparent; }
 .button-cv:hover { border-color: var(--line); }
 .hero-quick-links { display: flex; flex-wrap: wrap; gap: 10px 24px; width: 100%; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .hero-quick-links a { color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
-.hero-quick-links a:hover { color: #b40004; }
+.hero-quick-links a:hover { color: var(--primary); }
 
 .profile-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: none; }
 .profile-photo { display: block; width: 100%; height: 320px; border-radius: 12px; background: var(--soft); object-fit: cover; object-position: center 24%; }
@@ -395,9 +331,9 @@ main { background: #fff; }
 .about-profile { display: block; }
 .about-copy p { margin-bottom: 17px; color: var(--ink); font-size: 17px; line-height: 1.65; }
 .about-copy p + p { color: var(--muted); font-size: 15px; }
-.text-link { display: inline-flex; gap: 8px; margin-top: 2px; color: #b40004; font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.text-link { display: inline-flex; gap: 8px; margin-top: 2px; color: var(--primary); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
 .section-heading h2, .contact-content h2 { margin: 0; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: clamp(28px, 3.5vw, 36px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
-.eyebrow { margin-bottom: 8px; color: #b40004; font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+.eyebrow { margin-bottom: 8px; color: var(--primary); font-family: 'Reddit Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
 .eyebrow:empty { display: none; }
 .eyebrow-line { display: none; }
 .section-heading-wide { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
@@ -408,8 +344,9 @@ main { background: #fff; }
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .skill-card { min-height: 236px; padding: 22px; border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 16px; background: var(--soft); transition: transform .18s ease, box-shadow .18s ease; }
 .skill-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgb(31 26 24 / 7%); }
-.tone-0, .tone-1, .tone-2, .tone-3 { --tone-color: #b40004; --tone-bg: #fbd8d2; }
-.icon-box { display: inline-grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: #b40004; background: #fbd8d2; }
+.tone-0, .tone-1, .tone-2, .tone-3 { --tone-color: var(--primary); --tone-bg: var(--neutral); }
+.icon-box { display: inline-grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border-radius: 9px; color: var(--primary); background: var(--sky); }
+.skill-card > .icon-box { display: grid; margin-inline: auto; }
 .icon-box svg { width: 18px; height: 18px; }
 .skill-card h3 { margin: 14px 0 10px; color: var(--ink); font-size: 16px; font-weight: 700; }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -420,10 +357,10 @@ main { background: #fff; }
 
 .experience-list { display: grid; gap: 16px; border-top: 0; }
 .experience-item { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); gap: 20px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
-.experience-date { padding-top: 3px; color: #a73a00; font-family: 'Reddit Mono', monospace; font-size: 11px; }
+.experience-date { padding-top: 3px; color: var(--primary); font-family: 'Reddit Mono', monospace; font-size: 11px; }
 .experience-company { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--ink); font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .experience-icon { display: none; }
-.experience-content h3 { margin: 0 0 5px; color: #b40004; font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; }
+.experience-content h3 { margin: 0 0 5px; color: var(--primary); font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; }
 .previous-role { margin: 0; color: var(--muted); font-size: 12px; }
 .experience-content ul { display: grid; gap: 8px; margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
@@ -433,32 +370,32 @@ main { background: #fff; }
 .project-details .card-kicker { display: none; }
 .project-details h3 { margin: 0 0 9px; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 23px; font-weight: 600; line-height: 1.2; }
 .project-details > p:not(.card-kicker) { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-.project-link { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 8px; color: #b40004; background: transparent; text-decoration: none; }
+.project-link { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 8px; color: var(--primary); background: transparent; text-decoration: none; }
 .project-link svg { width: 18px; height: 18px; }
-.project-link:hover { color: #d9261c; background: var(--soft); }
+.project-link:hover { color: var(--primary); background: var(--sky); }
 
 .process-grid, .offerings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 0; }
 .feature-card { display: flex; min-height: 150px; flex-direction: column; align-items: flex-start; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
-.feature-card .icon-box { width: 32px; height: 32px; margin-bottom: 3px; border-radius: 9px; }
+.feature-card .icon-box { width: 32px; height: 32px; align-self: center; margin: 0 auto 3px; border-radius: 9px; }
 .feature-card h3 { margin: 0; color: var(--ink); font-family: 'Overpass', sans-serif; font-size: 15px; font-weight: 700; }
 .feature-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .detail-card { min-height: 150px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
 .detail-card h2 { margin: 14px 0 6px; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 21px; font-weight: 600; }
 .detail-card > p:last-child { margin: 0; color: var(--muted); font-size: 14px; }
-.detail-card > p span { color: #b40004; }
+.detail-card > p span { color: var(--primary); }
 .language-row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0 0; font-size: 14px; }
 .language-row span { color: var(--muted); }
 
 .contact-section { padding: 64px 0; color: #fff; background: #fff; border-top: 1px solid var(--line); text-align: left; }
-.contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr); align-items: center; gap: 40px; padding: 42px 48px; border-radius: 16px; color: #fff; background: #b40004; }
+.contact-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr); align-items: center; gap: 40px; padding: 42px 48px; border-radius: 16px; color: #fff; background: var(--primary); }
 .contact-content { display: flex; flex-direction: column; align-items: flex-start; }
-.contact-content .eyebrow { color: #ffd8d2; }
+.contact-content .eyebrow { color: var(--sky); }
 .contact-content h2 { margin: 0; color: #fff; font-size: clamp(32px, 4vw, 42px); }
 .contact-content > p:not(.eyebrow) { max-width: 560px; margin: 14px 0 0; color: #fff; font-size: 16px; line-height: 1.6; }
 .contact-links { display: grid; gap: 8px; margin: 0; }
-.contact-links a { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 9px; color: #fff; background: #d9261c; font-size: 13px; font-weight: 700; text-decoration: none; }
-.contact-links a:hover { background: #a00004; }
+.contact-links a { display: flex; min-height: 48px; align-items: center; gap: 10px; padding: 0 16px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 9px; color: var(--primary); background: var(--sky); font-size: 13px; font-weight: 700; text-decoration: none; }
+.contact-links a:hover { background: var(--neutral); }
 .contact-links .contact-email { color: var(--ink); background: #fff; }
 .contact-links .contact-email:hover { background: var(--soft); }
 .contact-links a svg { width: 16px; height: 16px; flex: 0 0 auto; }
@@ -472,7 +409,7 @@ main { background: #fff; }
 
 @media (max-width: 1000px) {
   .header-content { grid-template-columns: 1fr auto; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
-  .menu-toggle { display: flex; width: 40px; height: 40px; grid-column: 2; grid-row: 1; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 9px; color: #fff; background: #b40004; cursor: pointer; }
+  .menu-toggle { display: flex; width: 40px; height: 40px; grid-column: 2; grid-row: 1; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; border-radius: 9px; color: #fff; background: var(--primary); cursor: pointer; }
   .menu-toggle span { width: 17px; height: 2px; background: currentColor; }
   .navigation { display: none; grid-column: 1 / -1; grid-row: 2; align-items: stretch; flex-direction: column; gap: 0; padding: 4px 0 8px; }
   .navigation.is-open { display: flex; }
@@ -537,5 +474,63 @@ main { background: #fff; }
   .contact-panel { grid-template-columns: 1fr; gap: 24px; padding: 28px 22px; }
   .contact-links a { overflow-wrap: anywhere; }
   .footer-content { align-items: flex-start; flex-direction: column; justify-content: center; padding: 18px 0; }
+}
+
+.portfolio-layout { position: relative; display: grid; min-height: 100vh; grid-template-columns: 260px minmax(0, 1fr) 178px; }
+.portfolio-sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; gap: 22px; align-self: start; overflow-y: auto; padding: 26px 20px; border-right: 1px solid var(--line); background: #fff; }
+.portfolio-main { min-width: 0; }
+.portfolio-navigation-sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; align-self: start; padding: 26px 12px; border-left: 1px solid var(--line); background: #fff; }
+.site-header { position: static; border: 0; background: transparent; }
+.profile-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.profile-photo { width: 126px; height: 126px; margin: 0 auto 17px; border-radius: 50%; object-position: center 22%; }
+.sidebar-name { margin: 0; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.2; text-align: center; }
+.sidebar-role { margin: 6px 0 0; color: var(--muted); font-size: 14px; text-align: center; }
+.sidebar-location { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+.sidebar-location svg { width: 15px; height: 15px; color: var(--primary); }
+.sidebar-details { display: grid; gap: 20px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sidebar-details h3 { margin: 0; color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sidebar-skills { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.sidebar-skills li { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.sidebar-languages { display: grid; gap: 8px; margin: 10px 0 0; }
+.sidebar-language { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.sidebar-language span { color: var(--muted); text-align: right; }
+.sidebar-navigation { position: relative; }
+.menu-toggle { display: none; }
+.navigation { position: static; display: flex; grid-column: auto; grid-row: auto; align-items: stretch; flex-direction: column; justify-content: flex-start; gap: 3px; padding: 0; }
+.navigation a { padding: 9px 11px; border-radius: 8px; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; }
+.navigation a:hover, .navigation a:focus-visible { color: var(--primary); background: var(--neutral); }
+.sidebar-contact { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; margin-top: auto; border-radius: 9px; color: #fff; background: var(--primary); font-size: 14px; font-weight: 700; text-decoration: none; }
+.sidebar-contact:hover { color: var(--primary); background: var(--sky); }
+.hero-grid { display: block; }
+.hero { padding-top: 76px; }
+.details-grid { grid-template-columns: minmax(0, 620px); }
+.project-link { display: inline-flex; width: auto; height: auto; align-items: center; padding: 6px 0; color: var(--primary); font-size: 13px; font-weight: 700; }
+.project-link:hover { color: var(--primary); background: transparent; text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .portfolio-layout { grid-template-columns: minmax(0, 1fr); }
+  .portfolio-sidebar { position: relative; z-index: 30; height: auto; min-height: 68px; gap: 12px; overflow: visible; padding: 9px 70px 14px 18px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .portfolio-navigation-sidebar { position: absolute; z-index: 40; top: 12px; right: 14px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; }
+  .portfolio-navigation-sidebar .sidebar-contact { display: none; }
+  .profile-card { display: grid; min-width: 0; grid-template-columns: 48px minmax(0, 1fr); align-items: center; column-gap: 10px; }
+  .profile-photo { width: 48px; height: 48px; grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+  .sidebar-name { grid-column: 2; font-size: 16px; text-align: left; }
+  .sidebar-role { grid-column: 2; margin: 0; font-size: 11px; text-align: left; }
+  .sidebar-location { display: none; }
+  .sidebar-details { grid-template-columns: minmax(0, 1fr) minmax(110px, .6fr); gap: 18px; margin: 0 0 0 58px; padding-top: 12px; }
+  .sidebar-navigation { flex: 0 0 auto; }
+  .menu-toggle { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 9px; color: #fff; background: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .navigation { position: absolute; z-index: 2; top: calc(100% + 10px); right: 0; display: none; width: min(280px, calc(100vw - 36px)); align-items: stretch; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgb(11 29 58 / 12%); }
+  .navigation.is-open { display: flex; }
+  .navigation a { padding: 11px 12px; border-top: 1px solid var(--line); border-radius: 0; }
+  .navigation a:first-child { border-top: 0; }
+  .hero { padding-top: 48px; }
+}
+
+@media (max-width: 480px) {
+  .portfolio-sidebar { padding-right: 70px; padding-left: 14px; }
+  .sidebar-name { font-size: 14px; }
+  .sidebar-role { font-size: 10px; }
+  .sidebar-details { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-left: 0; }
 }
 </style>

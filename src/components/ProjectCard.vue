@@ -1,6 +1,4 @@
 <script setup>
-import UiIcon from './UiIcon.vue'
-
 defineProps({
   project: { type: Object, required: true },
 })
@@ -20,6 +18,6 @@ defineProps({
       target="_blank"
       rel="noopener noreferrer"
       :aria-label="`Visitar ${project.name}`"
-    ><UiIcon name="arrow-up-right" /></a>
+    >Visitar projecto</a>
   </article>
 </template>
