@@ -365,13 +365,13 @@ main { background: #fff; }
 .experience-content ul { display: grid; gap: 8px; margin: 16px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.project-card { min-height: 210px; display: grid; grid-template-columns: minmax(0, 1fr) 28px; align-items: start; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.project-card { min-height: 210px; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.project-card-linkable { grid-template-columns: minmax(0, 1fr) auto; }
 .project-card:last-child { border-bottom: 1px solid var(--line); }
 .project-details .card-kicker { display: none; }
 .project-details h3 { margin: 0 0 9px; color: var(--ink); font-family: 'Fraunces', Georgia, serif; font-size: 23px; font-weight: 600; line-height: 1.2; }
 .project-details > p:not(.card-kicker) { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-.project-link { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 8px; color: var(--primary); background: transparent; text-decoration: none; }
-.project-link svg { width: 18px; height: 18px; }
+.project-link { display: inline-flex; align-items: center; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--primary); background: transparent; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .project-link:hover { color: var(--primary); background: var(--sky); }
 
 .process-grid, .offerings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border-top: 0; }

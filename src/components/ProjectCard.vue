@@ -17,7 +17,7 @@ defineProps({
       :href="project.url"
       target="_blank"
       rel="noopener noreferrer"
-      :aria-label="`Visitar ${project.name}`"
-    >Visitar projecto</a>
+      :aria-label="`Abrir demonstração de ${project.name}`"
+    >Ver demo</a>
   </article>
 </template>

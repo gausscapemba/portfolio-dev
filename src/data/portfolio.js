@@ -33,7 +33,7 @@ export const portfolio = {
       url: 'https://fastcv-kohl.vercel.app',
     },
     {
-      name: 'TouperaBooks',
+      name: 'ToupeiraBooks',
       description: 'Reúne colecção, progresso de leitura e conteúdos de estudo para ajudar leitores a organizar o seu percurso.',
     },
     {
