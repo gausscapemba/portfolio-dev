@@ -4,7 +4,10 @@ import { createSSRApp } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import { createServer } from 'vite'
 
-const outputPath = fileURLToPath(new URL('../dist/index.html', import.meta.url))
+const pages = [
+  { output: fileURLToPath(new URL('../dist/index.html', import.meta.url)), locale: 'pt' },
+  { output: fileURLToPath(new URL('../dist/en.html', import.meta.url)), locale: 'en' },
+]
 const placeholder = '<div id="app"></div>'
 const vite = await createServer({
   server: { middlewareMode: true },
@@ -13,14 +16,16 @@ const vite = await createServer({
 
 try {
   const { default: App } = await vite.ssrLoadModule('/src/App.vue')
-  const renderedApp = await renderToString(createSSRApp(App))
-  const html = await readFile(outputPath, 'utf8')
+  for (const page of pages) {
+    const renderedApp = await renderToString(createSSRApp(App, { initialLocale: page.locale }))
+    const html = await readFile(page.output, 'utf8')
 
-  if (!html.includes(placeholder)) {
-    throw new Error(`Could not find the app mount point in ${outputPath}`)
+    if (!html.includes(placeholder)) {
+      throw new Error(`Could not find the app mount point in ${page.output}`)
+    }
+
+    await writeFile(page.output, html.replace(placeholder, `<div id="app">${renderedApp}</div>`))
   }
-
-  await writeFile(outputPath, html.replace(placeholder, `<div id="app">${renderedApp}</div>`))
 } finally {
   await vite.close()
 }

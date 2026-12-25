@@ -54,4 +54,4 @@ src/
     portfolio.js    Conteúdo do portfolio
 ```
 
-O portfolio destaca projectos como FastCV, TouperaBooks e NomeSeguro. O link externo actualmente configurado é o do FastCV; adicione os URLs dos outros projectos em `src/data/portfolio.js` quando estiverem disponíveis.
+O portfolio destaca projectos como FastCV, ToupeiraBooks e NomeSeguro. O link externo actualmente configurado é o do FastCV; adicione os URLs dos outros projectos em `src/data/portfolio.js` quando estiverem disponíveis.
